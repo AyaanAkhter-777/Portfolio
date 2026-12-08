@@ -33,6 +33,17 @@ body{font:500 16px/1.55 "Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px);position:relative}
+.bd.wip::before{content:"";width:6px;height:6px;border-radius:50%;background:#f59e0b;margin-right:6px;animation:pu2 1.6s infinite}
+@keyframes pu2{70%{box-shadow:0 0 0 7px #f59e0b00}0%{box-shadow:0 0 0 0 #f59e0b99}}
+.fm{width:min(82%,360px);height:auto;position:relative;z-index:2}
+.fm .fbot{animation:bt 5s ease-in-out infinite alternate}
+@keyframes bt{from{transform:translateX(-44px)}to{transform:translateX(44px)}}
+.fm .fb1,.fm .fb2{transform-box:fill-box;transform-origin:center;animation:spn 1.1s linear infinite}
+.fm .fb2{animation-direction:reverse}
+@keyframes spn{to{transform:rotate(360deg)}}
+.fm .fpa{stroke-dasharray:6 7;animation:dsh 1.6s linear infinite}
+@keyframes dsh{to{stroke-dashoffset:-26}}
+#dt h3.hwh{font:700 18px/1.3 var(--fd);margin:22px 0 2px}
 /* nav */
 nav{position:fixed;z-index:30;top:max(18px,calc(env(safe-area-inset-top) + 8px));left:50%;transform:translateX(-50%);width:min(1200px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:10px;animation:dn .9s .2s both cubic-bezier(.2,.9,.3,1)}
 @keyframes dn{from{opacity:0;transform:translate(-50%,-30px)}}
@@ -179,7 +190,7 @@ h2.hd.in::after{transform:scaleX(1)}
 .sp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:44px;position:relative}
 .sp a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:var(--pill);font-size:13px;font-weight:600;border:1px solid var(--bd);transition:transform .25s,background .25s}
 .sp a:hover{transform:translateY(-4px);background:var(--bg2)}
-.sp .me{background:var(--ink);color:var(--inv)}.sp em{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--v));display:grid;place-items:center;font-size:10px;font-style:normal;color:#fff;font-weight:800}
+.sp em{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--v));display:grid;place-items:center;font-size:10px;font-style:normal;color:#fff;font-weight:800}
 .ft{text-align:center;font-size:12px;color:var(--mu);padding:40px 0 30px;position:relative}
 /* details overlay */
 #dt{position:fixed;inset:14px;z-index:60;background:var(--bg);border:1px solid var(--bd);border-radius:30px;overflow:auto;overscroll-behavior:contain;padding:90px clamp(20px,5vw,70px) 60px;transform:translateY(105%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.9,.3,1),visibility 0s .6s}
@@ -225,7 +236,7 @@ h2.hd.in::after{transform:scaleX(1)}
 <div class="cl"></div>
 <nav>
   <div class="av"><i></i><span id="tick">Learning &amp; building</span></div>
-  <div class="lk"><a href="#work">Work<sup>(02)</sup></a><a href="#skills">Skills<sup>(06)</sup></a><a href="#journey">Journey<sup>(05)</sup></a><a href="#contact">Contact</a></div>
+  <div class="lk"><a href="#work">Work<sup>(03)</sup></a><a href="#skills">Skills<sup>(06)</sup></a><a href="#journey">Journey<sup>(05)</sup></a><a href="#contact">Contact</a></div>
   <div class="rt"><a class="pl" href="#contact">Let's Talk ↗</a></div>
 </nav>
 <div id="gauge" aria-hidden="true"><div class="gt"><i id="gf"></i></div><b id="gp">0%</b><span id="gs">Home</span></div>
@@ -267,7 +278,7 @@ h2.hd.in::after{transform:scaleX(1)}
   <div class="wm">PROJECTS</div>
   <div class="wrap">
     <h2 class="hd rv">/SELECTED WORK</h2>
-    <div class="tabs rv" id="tabs"><button class="on" data-f="all">All</button><button data-f="live">Built</button><button data-f="plan">Planned</button></div>
+    <div class="tabs rv" id="tabs"><button class="on" data-f="all">All</button><button data-f="live">Finished</button><button data-f="wip">Working</button><button data-f="plan">Planned</button></div>
     <div class="gr rv" id="gr"></div>
   </div>
 </section>
@@ -312,18 +323,25 @@ const GH_URL='https://github.com/AyaanAkhter-777/aqua-sync-v1';/* AquaSync V1 Gi
 
 /* projects */
 const P=[
-{id:'v1',f:'live',big:1,t:'AquaSync V1',tag:'Built',sub:'Live tank level monitor',l:'62%',b:'',tags:['ESP32','Ultrasonic sensor','Wi-Fi','Bluetooth','Phone app'],
+{id:'v1',f:'live',big:1,t:'AquaSync V1',tag:'Finished',sub:'Finished and working: live tank level monitor',l:'62%',b:'',tags:['ESP32','Ultrasonic sensor','Wi-Fi','Bluetooth','Phone app'],
  d:'A smart water tank monitor. An ESP32 with an ultrasonic sensor measures the water level and a phone app shows it live, with a tank that moves as you tilt your phone.',
  li:['Live water level with litres and distance','Low-water alert below 20%','Fill history for today and yesterday','Works over Wi-Fi and Bluetooth','Installs on the phone like a real app'],
- st:'Built and tested with the real ESP32 and ultrasonic sensor on a bucket of water. The code is on GitHub. Installing it on the real tank is next. The idea, features, design, wiring and testing are mine. The app code was built with the help of AI tools.'},
-{id:'v2',f:'plan',big:1,rev:1,t:'AquaSync V2',tag:'Planned',sub:'The final version: V1 plus motor control',l:'85%',b:'b2',tags:['Second ESP32','Relay','Motor control','Safety checks','Phone app'],
+ st:'Finished and working. Built and tested with the real ESP32 and ultrasonic sensor, and the code is on GitHub. The idea, features, design, wiring and testing are mine. The app code was built with the help of AI tools.'},
+{id:'v2',f:'wip',big:1,rev:1,t:'AquaSync V2',tag:'Working on it',sub:'The final version: V1 plus motor control',l:'85%',b:'b2',tags:['Second ESP32','Relay','Motor control','Safety checks','Phone app'],
  d:'The final version. It keeps everything from V1 and adds a second ESP32 near the motor, so the pump can be controlled safely from the phone.',
  li:['Everything from V1: live level, litres, low-water alert and fill history','Motor ON/OFF with a relay','Auto ON at a set time and auto OFF when the tank is full','Phone control over home Wi-Fi','Max run time, dry-run protection and sensor-fail safety','Motor stays OFF after a power cut'],
- st:'Planned. Waiting for the hardware.'}];
+ st:'Working on it now. This is the final version of AquaSync.'},
+{id:'fm',f:'plan',big:1,svg:1,t:'FloorMate',tag:'Planned',sub:'Robot cleaner that sweeps, vacuums and mops',b:'b2',tags:['ESP32','Sweep','Suction','Wet mop','Auto-dock','Phone app'],
+ d:'A low-cost robot cleaner built on an ESP32. It sweeps in an S-pattern, picks up dust and wrappers with a scoop and a suction fan, mops with a small pump, and returns to its dock to charge. A phone app gives auto mode, a manual joystick, battery level and bin-full alerts.',
+ li:['S-pattern room coverage using a gyro and wheel encoders','Dual pickup: high-torque scoop plus suction fan','Active trash and wrapper targeting','Cliff protection with two corner switches','Auto-empty dump door at the corner','Detachable or servo-lift wet mop','Auto-return to a copper contact dock','Wi-Fi app with auto mode and manual joystick','Live battery percentage and bin-full alerts'],
+ hw:[['Brain & sensors',['ESP32 DevKit V1','PCF8574 I/O expander','MPU6050 gyro + accelerometer','HC-SR04 ultrasonic sensor','4x IR sensors','2x TSOP1738 + IR LED','2x LM393 wheel encoders','2x limit switches']],['Drive, sweep, suction & mop',['2x BO motors + wheels','Front caster wheel','L298N motor driver','100 RPM scoop motor','2x mini motors + side brushes','RS-385 motor + suction fan','2x SG90 servos','5V mini pump + mop pad','Foam roller']],['Power & dock',['2x 18650 cells + holder','2S 10A BMS + charging jack','8.4V 1A Li-ion charger','LM2596 buck converter','4x IRLZ44N MOSFETs + diodes','555 timer + BC547 dock beacon','Copper strips + dock switch','Sunboard chassis']]],
+ st:'Planned. The parts list is ready and the target budget is under \u20b92,500 including shipping.'}];
+const FM='<svg class="fm" viewBox="0 0 240 170" aria-hidden="true"><path class="fpa" d="M20 40H220M220 40V85M220 85H20M20 85V130M20 130H220" fill="none" stroke="rgba(45,212,191,.55)" stroke-width="2" stroke-linecap="round"/><g class="fbot"><circle cx="120" cy="85" r="46" fill="#0e2a33" stroke="#2dd4bf" stroke-width="3"/><path d="M82 62A46 46 0 0 1 158 62" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="85" r="15" fill="#04090e" stroke="#38bdf8" stroke-width="2"/><circle cx="120" cy="85" r="5" fill="#38bdf8"/><g class="fb1"><path d="M66 118v14M59 125h14M61 120l10 10M71 120l-10 10" stroke="#99f6e4" stroke-width="2.5" stroke-linecap="round"/></g><g class="fb2"><path d="M174 118v14M167 125h14M169 120l10 10M179 120l-10 10" stroke="#99f6e4" stroke-width="2.5" stroke-linecap="round"/></g></g></svg>';
+const vis=p=>p.svg?FM:scale+`<div class="tk" style="--l:${p.l}"><i></i></div>`;
 const gr=$('gr');
 const scale='<div class="scale"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>';
 function card(p,i,f){
- if(p.big)return `<div class="cd big${p.rev?' rev':''}" role="button" tabindex="0" data-id="${p.id}" style="--i:${i}"><div class="vis ${p.b} ${p.f==='plan'?'plan':''}"><span class="bd ${p.f}">${p.tag}</span><span class="go">↗</span>${scale}<div class="tk" style="--l:${p.l}"><i></i></div></div><div class="cx"><h3>${p.t}</h3><p class="sb">${p.sub}</p><p class="ds">${p.d}</p><div class="ch">${p.tags.map(x=>'<span>'+x+'</span>').join('')}</div><span class="more">View project</span></div></div>`;
+ if(p.big)return `<div class="cd big${p.rev?' rev':''}" role="button" tabindex="0" data-id="${p.id}" style="--i:${i}"><div class="vis ${p.b} ${p.f==='plan'?'plan':''}"><span class="bd ${p.f}">${p.tag}</span><span class="go">↗</span>${vis(p)}</div><div class="cx"><h3>${p.t}</h3><p class="sb">${p.sub}</p><p class="ds">${p.d}</p><div class="ch">${p.tags.map(x=>'<span>'+x+'</span>').join('')}</div><span class="more">View project</span></div></div>`;
  return `<div class="cd" role="button" tabindex="0" data-id="${p.id}" style="--i:${i}"><div class="vis ${p.b} ${p.f==='plan'?'plan':''}"><span class="bd ${p.f}">${p.tag}</span><span class="go">↗</span><div class="tk" style="--l:${p.l}"><i></i></div></div><h4>${p.t}</h4><p>${p.sub}</p></div>`}
 function grid(f,anim){gr.classList.toggle('pop',!!anim);gr.innerHTML=P.filter(p=>f==='all'||p.f===f).map((p,i)=>card(p,i,f)).join('')}
 grid('all');
@@ -335,7 +353,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('tab
 let lastFocus=null;
 function op(id){const p=P.find(x=>x.id===id);if(!p)return;lastFocus=document.activeElement;
  const btns=p.id==='v1'?[APP_URL&&`<a class="pl" href="${APP_URL}" target="_blank" rel="noopener">Open AquaSync app ↗</a>`,GH_URL&&`<a class="pl" href="${GH_URL}" target="_blank" rel="noopener">View on GitHub ↗</a>`].filter(Boolean).join(''):'';
- $('db').innerHTML=`<span class="av" style="display:inline-flex">${p.tag}</span><h2 style="margin-top:18px">${p.t}</h2><div class="vis ${p.b}"><div class="tk" style="--l:${p.l}"><i></i></div></div><p style="color:var(--mu);max-width:640px">${p.d}</p><ul>${p.li.map(x=>'<li>'+x+'</li>').join('')}</ul><p style="max-width:640px;font-size:14px">${p.st}</p>${btns?`<div class="btns">${btns}</div>`:''}`;
+ $('db').innerHTML=`<span class="av" style="display:inline-flex">${p.tag}</span><h2 style="margin-top:18px">${p.t}</h2><div class="vis ${p.b}">${p.svg?FM:`<div class="tk" style="--l:${p.l}"><i></i></div>`}</div><p style="color:var(--mu);max-width:640px">${p.d}</p><ul>${p.li.map(x=>'<li>'+x+'</li>').join('')}</ul>${p.hw?p.hw.map(g=>`<h3 class="hwh">${g[0]}</h3><div class="ch">${g[1].map(c=>'<span>'+c+'</span>').join('')}</div>`).join(''):''}<p style="max-width:640px;font-size:14px">${p.st}</p>${btns?`<div class="btns">${btns}</div>`:''}`;
  $('dt').classList.add('on');$('dt').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>$('bk').focus({preventScroll:true}),60)}
 function cl(){$('dt').classList.remove('on');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('dt').classList.contains('on'))cl()});
@@ -352,7 +370,7 @@ $('ac').innerHTML=S.map((s,i)=>`<div class="ro" style="--i:${i}"><button class="
 $('ac').addEventListener('click',e=>{const b=e.target.closest('.rh');if(!b)return;const rows=[...document.querySelectorAll('.ro')],i=+b.dataset.i;rows.forEach((r,j)=>{const o=j===i&&!r.classList.contains('open');r.classList.toggle('open',o);r.querySelector('.rh').setAttribute('aria-expanded',o)})});
 
 /* journey timeline */
-$('jr').innerHTML='<div class="tl-line"><i id="tlf"></i></div>'+[['Class 10','Building a strong base and making real projects like AquaSync.','Now',1],['Diploma in CSE','Learning programming, electronics and computer systems properly.','Next'],['B.Tech','Going deeper into computer science and engineering.','Then'],['MS abroad','Studying advanced computer science at a university abroad.','Later'],['Settle abroad','Building my life there and creating technology that helps people.','Goal']].map((r,i)=>`<div class="jr rv${r[3]?' now':''}" style="transition-delay:${i*.06}s"><div><h3>${r[0]}</h3><p>${r[1]}</p></div><b>${r[2]}</b></div>`).join('');
+$('jr').innerHTML='<div class="tl-line"><i id="tlf"></i></div>'+[['Class 10','Building a strong base and making real projects like AquaSync.','Now',1],['Class 11 & 12','Studying science with maths to build a strong base for engineering.','Next'],['B.Tech','Going deeper into computer science and engineering.','Then'],['MS abroad','Studying advanced computer science at a university abroad.','Later'],['Settle abroad','Building my life there and creating technology that helps people.','Goal']].map((r,i)=>`<div class="jr rv${r[3]?' now':''}" style="transition-delay:${i*.06}s"><div><h3>${r[0]}</h3><p>${r[1]}</p></div><b>${r[2]}</b></div>`).join('');
 
 /* misc */
 $('y').textContent=new Date().getFullYear();
